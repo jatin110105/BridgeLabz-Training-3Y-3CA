@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q5 - Team Members Directory</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer}
+.department{background:#fff;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #ddd}
+.dept-name{display:inline-block;margin:0;cursor:pointer}
+.team{list-style:none;padding-left:10px}
+.employee{padding:6px;margin:3px 0;border-radius:4px}
+.manager{font-weight:bold}
+.contact{display:none;margin-left:10px;color:#2980b9;font-weight:normal;font-size:.9em}
+.hl{background:#a3e4d7}.sib{background:#fad7a0}
+</style></head>
+<body>
+<header><h1>Team Directory</h1><button id="random">Select Random Employee</button></header>
+<main>
+<section class="department"><h3 class="dept-name">Engineering</h3><button class="toggle-team">Collapse/Expand</button>
+<ul class="team">
+<li class="employee manager" data-id="m1"><span class="name">Asha (Manager)</span><span class="contact">asha@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Ravi</span><span class="contact">ravi@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Neha</span><span class="contact">neha@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Karan</span><span class="contact">karan@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Sita</span><span class="contact">sita@corp.com</span></li>
+</ul></section>
+<section class="department"><h3 class="dept-name">Marketing</h3><button class="toggle-team">Collapse/Expand</button>
+<ul class="team">
+<li class="employee manager" data-id="m2"><span class="name">Vikram (Manager)</span><span class="contact">vikram@corp.com</span></li>
+<li class="employee" data-manager="m2"><span class="name">Pooja</span><span class="contact">pooja@corp.com</span></li>
+<li class="employee" data-manager="m2"><span class="name">Amit</span><span class="contact">amit@corp.com</span></li>
+<li class="employee" data-manager="m2"><span class="name">Riya</span><span class="contact">riya@corp.com</span></li>
+<li class="employee" data-manager="m2"><span class="name">Dev</span><span class="contact">dev@corp.com</span></li>
+</ul></section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q5.js"></script>
+</body></html>

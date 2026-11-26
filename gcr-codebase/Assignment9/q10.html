@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q10 - Registration Form Validation</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer} input{display:block;width:100%;padding:8px;margin:4px 0 10px;box-sizing:border-box}.err{color:red;font-size:.85em}.ok{background:#d5f5e3;padding:10px;border-radius:4px}</style></head>
+<body>
+<header><h1>Register</h1></header>
+<main><section>
+<form id="regForm" novalidate>
+<label for="name">Name</label><input id="name" type="text"><span class="err" id="e-name"></span>
+<label for="email">Email</label><input id="email" type="email"><span class="err" id="e-email"></span>
+<label for="password">Password</label><input id="password" type="password"><span class="err" id="e-password"></span>
+<button type="submit">Register</button>
+</form><div id="result"></div></section></main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q10.js"></script>
+</body></html>

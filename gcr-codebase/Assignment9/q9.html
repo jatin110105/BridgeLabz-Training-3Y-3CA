@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q9 - Multi jQuery Widgets</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}
+header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}
+.widget{padding:10px;border:2px solid #ddd;border-radius:6px;margin:8px 0}
+.widget.active{border-color:#e67e22;background:#fef5e7}
+#carousel{height:60px;position:relative}.slide{position:absolute;inset:0;display:none;padding:20px;color:#fff;border-radius:6px}
+#modal{display:none;position:fixed;inset:0;background:#0007}
+#modal .box{background:#fff;width:300px;margin:120px auto;padding:20px;border-radius:8px}
+#tip{position:absolute;display:none;background:#222;color:#fff;padding:4px 8px;border-radius:4px;font-size:.85em}
+button{padding:6px 12px;cursor:pointer}
+</style></head>
+<body>
+<header><h1>Dashboard (jQuery 1.12.4 + 3.7.1)</h1></header>
+<main>
+<section class="widget" id="w1"><h3>Carousel (v1)</h3><div id="carousel">
+<div class="slide" style="background:#e74c3c">Slide 1</div><div class="slide" style="background:#2980b9">Slide 2</div>
+<div class="slide" style="background:#27ae60">Slide 3</div><div class="slide" style="background:#8e44ad">Slide 4</div>
+<div class="slide" style="background:#d35400">Slide 5</div></div></section>
+<section class="widget" id="w2"><h3>Notifications (v2)</h3><button id="openModal" class="tip" data-tip="Opens the notification modal">Show Notifications</button></section>
+<section class="widget" id="w3"><h3>Stats</h3><p class="tip" data-tip="Total visitors today">Visitors: 1,240</p></section>
+</main>
+<div id="modal"><div class="box"><h3>Notifications</h3><p>You have 3 new messages.</p><button id="closeModal">Close</button></div></div>
+<div id="tip"></div>
+
+<!-- Load version 1, give it its own name, and hand $ back with noConflict(true) -->
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+<script>var jq1 = jQuery.noConflict(true);</script>
+<!-- Load version 2 (3.7.1) and give it its own name too -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>var jq3 = jQuery.noConflict(true);</script>
+<script src="q9.js"></script>
+</body></html>

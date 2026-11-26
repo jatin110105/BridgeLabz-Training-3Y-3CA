@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q6 - Event Subscription Panel</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer}
+li.topic{list-style:none;background:#fff;padding:8px;margin:6px 0;border-radius:4px;border:1px solid #ddd}
+li.topic.subscribed{border-left:6px solid #27ae60}
+.msg{padding:8px;margin:5px 0;background:#d5f5e3;border-radius:4px}
+</style></head>
+<body>
+<header><h1>Event Subscriptions</h1><p>Notifications: <strong id="status">Disabled</strong></p></header>
+<main>
+<section><ul id="topics">
+<li class="topic"><span class="t">Sports</span> <button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="t">Technology</span> <button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="t">Music</span> <button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="t">Movies</span> <button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="t">Travel</span> <button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+</ul></section>
+<section><input id="newTopic" placeholder="New topic"><button id="add">Add Topic</button></section>
+<section id="messages"></section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q6.js"></script>
+</body></html>

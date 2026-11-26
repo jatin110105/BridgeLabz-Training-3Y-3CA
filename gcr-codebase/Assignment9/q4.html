@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q4 - Special Offer Banner</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer}
+.banner{padding:18px;margin:8px 0;color:#fff;border-radius:6px;font-weight:bold}
+.b1{background:#e74c3c}.b2{background:#2980b9}.b3{background:#27ae60}.b4{background:#8e44ad}.b5{background:#d35400}
+#rotator{position:relative;height:70px}
+#rotator .slide{position:absolute;inset:0;display:none;padding:22px}
+</style></head>
+<body>
+<header><h1>Special Offers</h1></header>
+<section><h2>Rotating Banner (every 5s)</h2>
+<div id="rotator">
+<div class="banner slide b1">50% off Electronics!</div><div class="banner slide b2">Free shipping over $50</div>
+<div class="banner slide b3">Buy 1 Get 1 Free</div><div class="banner slide b4">New Year Mega Sale</div>
+<div class="banner slide b5">Flat 30% off Fashion</div></div></section>
+<section><h2>Manual Controls</h2>
+<label>Choose banner: <select id="target"><option value="b1">Banner 1</option><option value="b2">Banner 2</option><option value="b3">Banner 3</option><option value="b4">Banner 4</option><option value="b5">Banner 5</option></select></label><br>
+<button id="hide">Hide</button><button id="show">Show</button>
+<button id="slideUp">Slide Up</button><button id="slideDown">Slide Down</button>
+<button id="fadeOut">Fade Out</button><button id="fadeIn">Fade In</button>
+<div id="list">
+<div class="banner b1">Banner 1 - 50% off</div><div class="banner b2">Banner 2 - Free shipping</div>
+<div class="banner b3">Banner 3 - BOGO</div><div class="banner b4">Banner 4 - Mega Sale</div>
+<div class="banner b5">Banner 5 - Fashion deal</div></div></section>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q4.js"></script>
+</body></html>

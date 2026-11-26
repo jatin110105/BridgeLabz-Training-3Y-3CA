@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q8 - Dynamic Blog Posts</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer}
+.post{background:#fff;border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:6px}
+.tag{background:#3498db;color:#fff;padding:2px 8px;border-radius:10px;font-size:.8em;margin-right:4px}
+.featured{border:2px solid gold}
+</style></head>
+<body>
+<header><h1>Blog Admin</h1>
+<button id="add">Add New Post</button><button id="prepend">Prepend Featured Post</button>
+<button id="removeLast">Remove Last Post</button><button id="addTag">Add Tags</button><br>
+<input id="keyword" placeholder="Keyword"><button id="highlight">Highlight Keyword</button></header>
+<main id="posts">
+<article class="post"><h3>Intro to jQuery</h3><p>jQuery simplifies DOM work.</p></article>
+<article class="post"><h3>CSS Grid Guide</h3><p>Layouts made easy.</p></article>
+<article class="post"><h3>JavaScript Tips</h3><p>Write cleaner code.</p></article>
+<article class="post"><h3>Cloud Basics</h3><p>Getting started with the cloud.</p></article>
+<article class="post"><h3>Docker Intro</h3><p>Containers explained.</p></article>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q8.js"></script>
+</body></html>

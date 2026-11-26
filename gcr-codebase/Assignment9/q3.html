@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q3 - Interactive FAQ</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer}
+.faq-item{background:#fff;border:1px solid #ddd;margin:8px 0;border-radius:6px;overflow:hidden}
+.question{margin:0;padding:12px;cursor:pointer;font-weight:bold}
+.question.hover{color:#c0392b}
+.question.active{background:#ffeaa7}
+.answer{display:none;padding:12px}
+</style></head>
+<body>
+<header><h1>Frequently Asked Questions</h1><p>Click to toggle, double-click a question to collapse all.</p></header>
+<main>
+<section class="faq-item"><h3 class="question">What is jQuery?</h3><div class="answer"><p>A fast JavaScript library for DOM handling.</p><input type="text" placeholder="Your comment"></div></section>
+<section class="faq-item"><h3 class="question">Why use jQuery?</h3><div class="answer"><p>Shorter code, cross-browser support, easy animations.</p><input type="text" placeholder="Your comment"></div></section>
+<section class="faq-item"><h3 class="question">How to include jQuery?</h3><div class="answer"><p>Use a CDN script tag or download the file.</p><input type="text" placeholder="Your comment"></div></section>
+<section class="faq-item"><h3 class="question">What is a selector?</h3><div class="answer"><p>A pattern used to pick DOM elements, like CSS.</p><input type="text" placeholder="Your comment"></div></section>
+<section class="faq-item"><h3 class="question">What is chaining?</h3><div class="answer"><p>Calling multiple methods on one jQuery object.</p><input type="text" placeholder="Your comment"></div></section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q3.js"></script>
+</body></html>

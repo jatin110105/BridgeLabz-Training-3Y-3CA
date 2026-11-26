@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q2 - Product Highlight</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 12px;background:#f5f7fa}header,section,footer{background:#fff;padding:14px;margin:12px 0;border-radius:8px;box-shadow:0 1px 4px #0002}button{padding:6px 12px;margin:3px;cursor:pointer}
+.product{background:#fff;border:1px solid #ccc;border-radius:8px;padding:10px;margin:8px 0;position:relative}
+.product .details{display:none;color:#555;font-size:.9em}
+.product.highlight{background:#fff3b0}
+.product[data-discount]{border:2px dashed #e67e22}
+.fav{position:absolute;right:12px;top:10px;cursor:pointer;font-size:22px;color:#aaa}
+.fav.selected{color:crimson}
+</style></head>
+<body>
+<header><h1>Our Products</h1></header>
+<main id="products">
+<article class="product" data-stock="10" data-discount="20%"><h3>Laptop</h3><p>$800</p><p class="details">16GB RAM, 512GB SSD</p><span class="fav" title="Favorite">&#9829;</span></article>
+<article class="product" data-stock="0"><h3>Headphones</h3><p>$120</p><p class="details">Noise cancelling, 30h battery</p><span class="fav" title="Favorite">&#9829;</span></article>
+<article class="product" data-stock="5" data-discount="10%"><h3>Smart Watch</h3><p>$200</p><p class="details">Heart-rate monitor, GPS</p><span class="fav" title="Favorite">&#9829;</span></article>
+<article class="product" data-stock="3"><h3>Keyboard</h3><p>$60</p><p class="details">Mechanical, RGB backlit</p><span class="fav" title="Favorite">&#9829;</span></article>
+<article class="product" data-stock="0" data-discount="30%"><h3>Webcam</h3><p>$45</p><p class="details">1080p, built-in mic</p><span class="fav" title="Favorite">&#9829;</span></article>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q2.js"></script>
+</body></html>
