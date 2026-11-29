@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q5 Timetable</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:30px auto}
+select{padding:8px;font-size:16px}
+.cls{padding:12px;margin-top:10px;background:#f2f4f8;border-radius:6px}
+</style></head><body>
+<h2>College Timetable</h2>
+<select id="day">
+  <option value="">-- Select day --</option>
+  <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+  <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+</select>
+<div id="out"></div>
+<script>
+const out=document.getElementById("out");
+document.getElementById("day").addEventListener("change",async e=>{
+  const day=e.target.value; out.innerHTML="";
+  if(!day) return;
+  try{
+    const res=await fetch("http://localhost:3005/timetable?day="+encodeURIComponent(day));
+    const data=await res.json();
+    if(!data.length){out.textContent="No classes today.";return;}
+    data.forEach(c=>{
+      const d=document.createElement("div"); d.className="cls";
+      d.innerHTML=`<b>${c.subject}</b><br>Faculty: ${c.faculty}<br>Time: ${c.time}`;
+      out.appendChild(d);
+    });
+  }catch(err){out.textContent="Error loading timetable.";}
+});
+</script></body></html>

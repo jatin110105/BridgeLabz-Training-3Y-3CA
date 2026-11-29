@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q1 Live Search</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:30px auto}
+input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+.item{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:1px solid #ddd}
+.item img{width:60px;height:60px;border-radius:6px}
+#loading{display:none;color:#06c;margin:10px 0}
+</style></head><body>
+<h2>Product Live Search</h2>
+<input id="search" placeholder="Search products...">
+<div id="loading">⏳ Loading...</div>
+<div id="results"></div>
+<script>
+const API="http://localhost:3001/products";
+let timer;
+function load(q){
+  $("#loading").show();
+  $.ajax({url:API,method:"GET",data:{q:q}})
+   .done(function(data){
+     const $r=$("#results").empty();
+     if(!data.length){$r.text("No products found");return;}
+     data.forEach(p=>$r.append(
+       `<div class="item"><img src="${p.image}" alt=""><div><b>${p.name}</b><br>₹${p.price}</div></div>`));
+   })
+   .fail(()=>$("#results").text("Error loading products"))
+   .always(()=>$("#loading").hide());
+}
+$("#search").on("input",function(){
+  clearTimeout(timer);
+  const v=$(this).val().trim();
+  timer=setTimeout(()=>load(v),200);
+});
+load("");
+</script></body></html>

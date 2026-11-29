@@ -1,0 +1,8 @@
+{"tasks":[
+{"id":1,"title":"Finish DevOps lab report","priority":"high","completed":false},
+{"id":2,"title":"Buy groceries","priority":"low","completed":false},
+{"id":3,"title":"Push project to GitHub","priority":"medium","completed":true},
+{"id":4,"title":"Revise DBMS notes","priority":"medium","completed":false},
+{"id":5,"title":"Submit assignment 10","priority":"high","completed":true},
+{"id":6,"title":"Clean desk","priority":"low","completed":true}
+]}

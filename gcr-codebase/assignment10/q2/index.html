@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q2 Employee Dashboard</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:30px auto}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.switch{position:relative;width:46px;height:24px;display:inline-block}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:#bbb;border-radius:24px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked+.slider{background:#2e9e4f}
+input:checked+.slider:before{transform:translateX(22px)}
+#error{color:#c00;margin:10px 0;min-height:20px}
+.active{color:#2e9e4f}.inactive{color:#888}
+</style></head><body>
+<h2>Employee Status Dashboard</h2>
+<div id="error"></div>
+<table><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Toggle</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+const API="http://localhost:3002/employees";
+const rows=document.getElementById("rows"), err=document.getElementById("error");
+
+function render(e){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${e.id}</td><td>${e.name}</td>
+   <td class="st ${e.status}">${e.status}</td>
+   <td><label class="switch"><input type="checkbox" ${e.status==="active"?"checked":""}><span class="slider"></span></label></td>`;
+  const cb=tr.querySelector("input"), st=tr.querySelector(".st");
+  cb.addEventListener("change",()=>{
+    const newStatus=cb.checked?"active":"inactive", old=e.status;
+    st.textContent=newStatus; st.className="st "+newStatus;   // immediate UI update
+    err.textContent="";
+    const x=new XMLHttpRequest();
+    x.open("PATCH",API+"/"+e.id);
+    x.setRequestHeader("Content-Type","application/json");
+    x.onload=()=>{
+      if(x.status>=200&&x.status<300){e.status=newStatus;}
+      else revert();
+    };
+    x.onerror=revert;
+    function revert(){
+      cb.checked=(old==="active"); st.textContent=old; st.className="st "+old;
+      err.textContent="Failed to update "+e.name+". Reverted.";
+    }
+    x.send(JSON.stringify({status:newStatus}));
+  });
+  rows.appendChild(tr);
+}
+
+const x=new XMLHttpRequest();
+x.open("GET",API);
+x.onload=()=>JSON.parse(x.responseText).forEach(render);
+x.onerror=()=>err.textContent="Could not load employees.";
+x.send();
+</script></body></html>

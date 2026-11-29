@@ -1,0 +1,8 @@
+{
+"users":[
+{"id":1,"name":"Amit"},{"id":2,"name":"Priya"},{"id":3,"name":"Rahul"},{"id":4,"name":"Neha"},{"id":5,"name":"Karan"}],
+"orders":[
+{"id":1,"userId":1,"total":1200},{"id":2,"userId":2,"total":560},{"id":3,"userId":3,"total":2300},{"id":4,"userId":1,"total":999},{"id":5,"userId":4,"total":450},{"id":6,"userId":5,"total":3100}],
+"products":[
+{"id":1,"name":"Mouse","price":799},{"id":2,"name":"Keyboard","price":2999},{"id":3,"name":"Hub","price":1499},{"id":4,"name":"Stand","price":999},{"id":5,"name":"Speaker","price":1999}]
+}

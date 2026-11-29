@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q4 Multi-API Dashboard</title>
+<style>
+body{font-family:sans-serif;max-width:700px;margin:30px auto}
+.cards{display:flex;gap:16px}
+.card{flex:1;padding:20px;border-radius:8px;background:#f2f4f8;text-align:center}
+.card h1{margin:8px 0 0;font-size:36px}
+.skeleton{height:36px;margin-top:8px;border-radius:6px;background:linear-gradient(90deg,#ddd 25%,#eee 50%,#ddd 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+#warn{display:none;background:#fff3cd;color:#7a5b00;padding:10px;border-radius:6px;margin-bottom:16px}
+</style></head><body>
+<h2>Dashboard</h2>
+<div id="warn">⚠ Some data could not be loaded.</div>
+<div class="cards">
+  <div class="card">Total Users<div id="users"><div class="skeleton"></div></div></div>
+  <div class="card">Total Orders<div id="orders"><div class="skeleton"></div></div></div>
+  <div class="card">Total Products<div id="products"><div class="skeleton"></div></div></div>
+</div>
+<script>
+const BASE="http://localhost:3004/";
+// each fetch handles its own failure so Promise.all never rejects the whole dashboard
+const get=name=>fetch(BASE+name)
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .catch(()=>null);
+
+Promise.all([get("users"),get("orders"),get("products")]).then(([u,o,p])=>{
+  let failed=false;
+  [["users",u],["orders",o],["products",p]].forEach(([id,data])=>{
+    const el=document.getElementById(id);
+    if(data===null){failed=true;el.innerHTML="<h1>—</h1>";}
+    else el.innerHTML="<h1>"+data.length+"</h1>";
+  });
+  if(failed) document.getElementById("warn").style.display="block";
+});
+</script></body></html>

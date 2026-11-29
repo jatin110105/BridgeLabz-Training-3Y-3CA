@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q6 Registration</title>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+<style>
+body{font-family:sans-serif;max-width:400px;margin:30px auto}
+input{width:100%;padding:8px;margin:6px 0 12px;box-sizing:border-box}
+button{padding:10px 16px}
+#msg{margin-top:14px;font-weight:bold}
+</style></head><body>
+<h2>User Registration</h2>
+<input id="name" placeholder="Name">
+<input id="email" type="email" placeholder="Email">
+<button id="btn">Register</button>
+<div id="msg"></div>
+<script>
+const API="http://localhost:3006/users", msg=document.getElementById("msg");
+function show(t,ok){msg.textContent=t;msg.style.color=ok?"green":"#c00";}
+document.getElementById("btn").addEventListener("click",async()=>{
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("email").value.trim();
+  if(!name||!email) return show("Please fill all fields.",false);
+  try{
+    const check=await axios.get(API,{params:{email}});          // GET /users?email=...
+    if(check.data.length) return show("Email already registered.",false);
+    await axios.post(API,{name,email});                          // POST
+    show("Registered successfully!",true);
+  }catch(e){show("Something went wrong. Is JSON Server running?",false);}
+});
+</script></body></html>

@@ -1,0 +1,8 @@
+{"timetable":[
+{"id":1,"day":"Monday","subject":"Operating Systems","faculty":"Dr. Sharma","time":"09:00 - 10:00"},
+{"id":2,"day":"Monday","subject":"DBMS","faculty":"Mr. Garvit Dohere","time":"10:00 - 11:00"},
+{"id":3,"day":"Tuesday","subject":"Computer Networks","faculty":"Ms. Gupta","time":"09:00 - 10:00"},
+{"id":4,"day":"Wednesday","subject":"Web Technologies","faculty":"Mr. Verma","time":"11:00 - 12:00"},
+{"id":5,"day":"Thursday","subject":"Automata Theory","faculty":"Dr. Singh","time":"10:00 - 11:00"},
+{"id":6,"day":"Friday","subject":"DevOps Lab","faculty":"Mr. Garvit Dohere","time":"02:00 - 04:00"}
+]}
